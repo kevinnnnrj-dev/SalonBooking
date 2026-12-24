@@ -39,13 +39,12 @@ Update status:
 
 ## Rules
 - Pending to Confirmed to Completed. Pending or Confirmed can be Cancelled.
-- A stylist cannot have two active bookings starting in the same minute.
-- Service duration is not modelled, so overlaps with different start times are allowed.
+- A stylist cannot have two active bookings in the same slot.
+- Every appointment is a 30-minute slot starting at :00 or :30. Per-service durations are not modelled.
 - Send a time zone offset with `bookingTime`. Responses are in UTC.
 
 ## AI usage
-- Tool: Claude
-- What I asked: to explain the layered design, switch the database to SQL Server and plan meaningful commits.
-- What it got wrong: the first version used SQLite, so I had it switched to SQL Server, the preferred option in the task.
-- What I fixed myself: no code changes. I ran the build and tested the success and error cases on my machine.
-
+- **Tool:** Claude
+- **What I asked:** To explain the layered architecture, migrate to SQL Server and structure meaningful commits.
+- **What it got wrong:** It only blocked identical start times, so one stylist could be booked at 10:00 and 10:15.
+- **What I fixed:** With Claude's help, I added 30-minute booking slots, then built and tested the change locally.
