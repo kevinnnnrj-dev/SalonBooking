@@ -3,7 +3,7 @@
 ASP.NET Core Web API with EF Core and SQL Server.
 
 ## Run
-Requires the .NET 10 SDK and SQL Server (LocalDB or Express).
+Requires the .NET 8 SDK and SQL Server (LocalDB or Express).
 Set the server in `appsettings.json` if yours is not LocalDB.
 
     dotnet run --urls http://localhost:5000
