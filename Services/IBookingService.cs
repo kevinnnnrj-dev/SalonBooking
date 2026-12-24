@@ -2,7 +2,7 @@ using SalonBooking.Models;
 
 namespace SalonBooking.Services;
 
-public enum BookingError { None, PastTime, SlotTaken, NotFound, InvalidTransition, Changed }
+public enum BookingError { None, PastTime, InvalidSlot, SlotTaken, NotFound, InvalidTransition, Changed }
 
 public record BookingResult(Booking? Booking, BookingError Error = BookingError.None);
 
