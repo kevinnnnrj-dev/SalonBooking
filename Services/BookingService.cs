@@ -19,7 +19,6 @@ public class BookingService(AppDbContext db) : IBookingService
         var utc = request.BookingTime!.Value.UtcDateTime;
         utc = utc.AddTicks(-(utc.Ticks % TimeSpan.TicksPerMinute));
         if (utc <= DateTime.UtcNow) return new(null, BookingError.PastTime);
-        if (utc.Minute % 30 != 0) return new(null, BookingError.InvalidSlot);
 
         var booking = new Booking
         {

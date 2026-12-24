@@ -27,9 +27,6 @@ public class BookingsController(IBookingService service) : ControllerBase
             case BookingError.PastTime:
                 ModelState.AddModelError("BookingTime", "Booking time cannot be in the past.");
                 return ValidationProblem(ModelState);
-            case BookingError.InvalidSlot:
-                ModelState.AddModelError("BookingTime", "Bookings must start on the hour or half hour.");
-                return ValidationProblem(ModelState);
             case BookingError.SlotTaken:
                 return Problem("This stylist is already booked at that time.", statusCode: 409);
             default:

@@ -12,6 +12,8 @@ builder.Services.AddControllers().AddJsonOptions(o =>
 builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -23,6 +25,12 @@ using (var scope = app.Services.CreateScope())
     if (!creator.Exists()) creator.Create();
     var script = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "schema.sql"));
     db.Database.ExecuteSqlRaw(script);
+}
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.MapControllers();
